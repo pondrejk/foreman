@@ -16,7 +16,7 @@ export const urlBuilder = (controller, action, id = undefined) =>
  * @param {String} searchQuery - the search query
  */
 export const urlWithSearch = (base, searchQuery) =>
-  `/${base}?search=${searchQuery}`;
+  `/${base}?search=${encodeURIComponent(searchQuery).replace(/%3D/g, '=')}`;
 
 /**
  * Get updated URI

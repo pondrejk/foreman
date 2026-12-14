@@ -188,11 +188,17 @@ export const useBulkSelect = ({
     : selectOptions.selectedCount;
 
   const areAllRowsOnPageSelected = () =>
-    selectAllMode || selectOptions.areAllRowsOnPageSelected();
+    selectAllMode
+      ? !results?.some(
+          ({ [idColumn]: id }) =>
+            exclusionSet.has(id) && selectOptions.isSelectable(id)
+        )
+      : selectOptions.areAllRowsOnPageSelected();
 
   const areAllRowsSelected = () =>
-    (selectAllMode && exclusionSet.size === 0) ||
-    selectOptions.areAllRowsSelected();
+    selectAllMode
+      ? exclusionSet.size === 0
+      : selectOptions.areAllRowsSelected();
 
   const isSelected = useCallback(
     id => {

@@ -14,6 +14,9 @@
     "foreman-js:link": "./script/npm_link_foreman_js.sh",
     "postlint": "./script/npm_lint_plugins.js",
     "test": "npx jest --setupFilesAfterEnv ./global_test_setup.js ./core_test_setup.js --testPathIgnorePatterns '/node_modules/' '<rootDir>/.+fixtures.+' --config ./webpack/jest.config.js",
+    "test:oracles": "oracle-gaps --package . --source webpack/assets/javascripts/react_app/common/urlHelpers.js,webpack/assets/javascripts/react_app/components/PF4/TableIndexPage/Table/TableHooks.js --seed 20261214",
+    "lint:oracles": "node oracles/lint/node_modules/eslint/bin/eslint.js --config oracles/lint/eslint.oracle.config.mjs --no-inline-config oracles app/assets/javascripts webpack/assets/javascripts",
+    "typecheck:oracles": "tsc --project tsconfig.oracles.json",
     "test:lint-rules": "npx jest --testPathPattern 'script/lint/@theforeman'",
     "test:watch": "tfm-test --watchAll",
     "test:current": "tfm-test --watch",
@@ -106,6 +109,9 @@
     "yup": "^0.29.3"
   },
   "devDependencies": {
+    "@tanstack/oracles": "^0.0.7",
+    "fast-check": "^4.11.0",
+    "vitest": "^4.1.12",
     "@apollo/react-testing": "^4.0.0",
     "@babel/core": "~7.29.7",
     "@babel/preset-env": "~7.29.7",
